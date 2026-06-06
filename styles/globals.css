@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap');
+
+/* ===================================================
+   MASTER EXPERT — Design Tokens v1.0
+   =================================================== */
+:root {
+  --me-indigo:      #2A2A85;
+  --me-indigo-deep: #1E1E60;
+  --me-indigo-600:  #34349C;
+  --me-indigo-500:  #4040B8;
+  --me-indigo-100:  #E4E4F4;
+  --me-indigo-50:   #F1F1FA;
+  --me-red:         #D62E38;
+  --me-red-deep:    #A81F2A;
+  --me-red-100:     #FBE3E4;
+  --me-red-50:      #FCF0F1;
+  --me-ink:         #16181D;
+  --me-white:       #FFFFFF;
+  --me-cream:       #F6F3ED;
+  --me-sand:        #ECE6DB;
+  --me-greige:      #DBD4C7;
+  --me-stone:       #BCB4A6;
+  --me-sage:        #97A48C;
+  --me-dusty:       #8AA0B2;
+  --me-clay:        #B57E62;
+  --me-slate-green: #4A6360;
+  --gray-900: #16181D; --gray-800: #24272E; --gray-700: #3A3E47;
+  --gray-600: #565B66; --gray-500: #757B87; --gray-400: #9BA0AB;
+  --gray-300: #C4C8D0; --gray-200: #E2E5EA; --gray-100: #EFF1F4;
+  --gray-50:  #F7F8FA;
+  --success:    #2E7D5B; --success-bg: #E6F2EC;
+  --warning:    #C0871F; --warning-bg: #FBF1DD;
+  --danger:     #D62E38; --danger-bg:  #FBE3E4;
+  --info:       #2A2A85; --info-bg:    #E4E4F4;
+  --surface:    #FFFFFF; --surface-2:  #F7F8FA;
+  --surface-3:  #F6F3ED; --surface-ink:#16181D;
+  --border:     #E2E5EA; --border-strong: #C4C8D0;
+  --font-display: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+  --font-body:    'Manrope', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+  --r-xs: 3px; --r-sm: 6px; --r-md: 10px;
+  --r-lg: 16px; --r-xl: 24px; --r-pill: 999px;
+  --sh-1: 0 1px 2px rgba(22,24,29,.06), 0 1px 3px rgba(22,24,29,.05);
+  --sh-2: 0 4px 12px rgba(22,24,29,.07), 0 2px 4px rgba(22,24,29,.05);
+  --sh-3: 0 12px 32px rgba(22,24,29,.10), 0 4px 8px rgba(22,24,29,.05);
+  --sh-4: 0 24px 60px rgba(22,24,29,.14), 0 8px 16px rgba(22,24,29,.06);
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px;
+  --s-5:24px; --s-6:32px; --s-7:48px; --s-8:64px; --s-9:96px;
+  --container: 1180px;
+}
+
+/* ===== Reset ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--gray-800);
+  background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1,h2,h3,h4 { font-family: var(--font-display); font-weight: 600; color: var(--me-ink); }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; border: none; background: none; font-family: var(--font-body); }
+::selection { background: var(--me-indigo); color: #fff; }
+
+/* ===== Layout ===== */
+.container { max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+.sec { padding: 96px 0; }
+.sec-ink   { background: var(--me-ink); }
+.sec-cream { background: var(--surface-3); }
+.sec-indigo{ background: var(--me-indigo); }
+
+/* ===== Eyebrow ===== */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-mono); font-size: .75rem;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--me-red); margin-bottom: 16px;
+}
+.eyebrow::before {
+  content:''; width:24px; height:2px;
+  background:var(--me-red); display:inline-block;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; font-family: var(--font-body); font-weight: 600;
+  font-size: .9375rem; line-height: 1; padding: 13px 22px;
+  border-radius: var(--r-sm); border: 1.5px solid transparent;
+  cursor: pointer; transition: all .18s; white-space: nowrap;
+}
+.btn svg { width:18px; height:18px; flex-shrink:0; }
+.btn-primary  { background:var(--me-indigo); color:#fff; }
+.btn-primary:hover  { background:var(--me-indigo-deep); box-shadow:var(--sh-2); transform:translateY(-1px); }
+.btn-accent   { background:var(--me-red); color:#fff; }
+.btn-accent:hover   { background:var(--me-red-deep); box-shadow:var(--sh-2); transform:translateY(-1px); }
+.btn-outline  { background:#fff; color:var(--me-indigo); border-color:var(--border-strong); }
+.btn-outline:hover  { border-color:var(--me-indigo); background:var(--me-indigo-50); }
+.btn-ghost-w  { background:transparent; color:rgba(255,255,255,.85); border-color:rgba(255,255,255,.25); }
+.btn-ghost-w:hover  { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.5); }
+.btn-ink      { background:var(--me-ink); color:#fff; }
+.btn-ink:hover      { background:#000; }
+.btn-lg { padding:16px 30px; font-size:1rem; }
+.btn-sm { padding:9px 16px; font-size:.8125rem; }
+
+/* ===== Badge ===== */
+.badge {
+  display:inline-flex; align-items:center; gap:5px;
+  font-size:.75rem; font-weight:600; padding:4px 10px;
+  border-radius:var(--r-pill);
+}
+.badge-indigo { background:var(--me-indigo-50); color:var(--me-indigo); }
+.badge-red    { background:var(--me-red-50); color:var(--me-red-deep); }
+.badge-ok     { background:var(--success-bg); color:var(--success); }
+.badge-gray   { background:var(--gray-100); color:var(--gray-600); }
+
+/* ===== Card ===== */
+.card {
+  border:1px solid var(--border); border-radius:var(--r-lg);
+  padding:26px; background:#fff; transition:all .22s;
+}
+.card:hover { box-shadow:var(--sh-3); transform:translateY(-3px); border-color:transparent; }
+
+/* ===== Animations ===== */
+.fade { opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease; }
+.fade.in { opacity:1; transform:translateY(0); }
+
+/* ===== WhatsApp float ===== */
+.wa-float {
+  position:fixed; bottom:28px; right:28px; z-index:999;
+  width:56px; height:56px; border-radius:50%;
+  background:#25D366; display:flex; align-items:center; justify-content:center;
+  box-shadow:0 6px 24px rgba(37,211,102,.4); transition:all .25s;
+}
+.wa-float:hover { transform:scale(1.1); background:#20c45b; }
+.wa-float svg { width:28px; height:28px; fill:#fff; }
+
+/* ===== Responsive ===== */
+@media(max-width:768px) {
+  .sec { padding:64px 0; }
+  .hide-mob { display:none !important; }
+}
